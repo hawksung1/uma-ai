@@ -1,1 +1,26 @@
 # uma-ai
+
+Lightweight screen-based auto trainer for Umamusume: Pretty Derby (PC).
+
+- Reads the game only through screenshots (no memory access, no client modification).
+- Rule-based policy (`uma_ai/policy.py`), CPU only, tiny dependencies.
+- **Status: scaffold.** Policy is tested; screen layout is NOT calibrated yet, so `--live` refuses to click.
+- Warning: automation may violate the game's terms of service and can get an account suspended. Use at your own risk.
+
+## Quick start (Windows)
+```
+pip install -r requirements.txt
+python tools/grab.py --title "Umamusume" --out shots --count 10 --interval 3   # save calibration screenshots
+python -m pytest -q
+python -m uma_ai.main            # dry-run
+```
+
+## Layout
+- `uma_ai/policy.py` – training/rest/outing/race decision (pure, unit-tested)
+- `uma_ai/state.py` – game state dataclasses
+- `uma_ai/capture.py`, `controller.py` – window capture and mouse input (Windows)
+- `configs/layout_16x9.json` – normalized screen regions/buttons (placeholders)
+- `tools/grab.py` – screenshot saver for calibration
+
+## Next
+1. Calibrate regions from real screenshots. 2. Add `vision.py` (OCR + template matching). 3. Wire the loop with safety stops.

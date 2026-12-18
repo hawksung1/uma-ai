@@ -1,0 +1,6 @@
+numpy
+opencv-python
+mss
+pywin32; sys_platform == "win32"
+rapidocr-onnxruntime
+pytest
