@@ -22,7 +22,7 @@ python -m uma_ai.main            # dry-run
 - `uma_ai/policy.py` – training/rest/outing/race decision (pure, unit-tested)
 - `uma_ai/state.py` – game state dataclasses
 - `uma_ai/capture.py`, `controller.py` – window capture and mouse input (Windows)
-- `configs/layout_16x9.json` – normalized screen regions/buttons (placeholders)
+- `configs/layout_portrait.json` – normalized screen regions/buttons (placeholders)
 - `tools/grab.py` – screenshot saver for calibration
 
 ## Next

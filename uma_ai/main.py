@@ -8,7 +8,7 @@ from .state import GameState
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--layout", default="configs/layout_16x9.json")
+    ap.add_argument("--layout", default="configs/layout_portrait.json")
     ap.add_argument("--title", default="Umamusume")
     ap.add_argument("--live", action="store_true", help="actually click (default: dry-run)")
     a = ap.parse_args()
