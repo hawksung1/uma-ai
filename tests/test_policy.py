@@ -37,3 +37,13 @@ def test_goal_race_and_infirmary_priority():
 def test_fail_rate_lowers_score():
     cfg = PolicyConfig()
     assert option_score(T("speed", {"speed": 30}, fail_rate=0.15), cfg) < option_score(T("speed", {"speed": 30}), cfg)
+
+
+def test_no_outing_with_two_partners_even_if_mood_low():
+    s = GameState(energy=80, mood=1, options=[T("guts", {"guts": 8}, friends=2)])
+    assert decide(s)[0] == Action.TRAIN
+
+
+def test_no_outing_when_mood_great_or_energy_full():
+    assert decide(GameState(energy=80, mood=5, options=[T("guts", {"guts": 8})]))[0] == Action.TRAIN
+    assert decide(GameState(energy=100, mood=1, options=[T("guts", {"guts": 8})]))[0] == Action.TRAIN

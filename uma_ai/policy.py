@@ -27,6 +27,10 @@ def option_score(opt: TrainingOption, cfg: PolicyConfig) -> float:
     return base * (1.0 - opt.fail_rate) - cfg.fail_penalty * opt.fail_rate
 
 
+def partners(opt: TrainingOption) -> int:
+    return opt.friends + opt.rainbow
+
+
 def decide(state: GameState, cfg: PolicyConfig | None = None) -> tuple[Action, TrainingOption | None]:
     cfg = cfg or PolicyConfig()
     if state.goal_race_today:
@@ -37,6 +41,8 @@ def decide(state: GameState, cfg: PolicyConfig | None = None) -> tuple[Action, T
     best = max(safe, key=lambda o: option_score(o, cfg), default=None)
     if state.energy <= cfg.rest_energy or best is None:
         return Action.REST, None
-    if state.mood <= cfg.low_mood and option_score(best, cfg) < cfg.weak_score:
+    # Guide rule: recreation only when no training has >=2 partners, and never at full energy / Great mood.
+    if (partners(best) < 2 and state.mood < 5 and state.energy < 100
+            and option_score(best, cfg) < cfg.weak_score):
         return Action.OUTING, None
     return Action.TRAIN, best
