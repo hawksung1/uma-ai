@@ -4,7 +4,7 @@ Coordinates are client-area pixels (window is ~408x725).
   python tools/step.py "shot NAME"          # full screen -> shots/scan/NAME.png
   python tools/step.py "shot NAME 390 600"  # vertical crop y0..y1
 Always ends with a screenshot at shots/cur.png."""
-import os, sys, time, ctypes, random
+import os, sys, time, ctypes, random, runpy
 import cv2
 
 
@@ -27,6 +27,10 @@ def save_shot(im, name, y0=None, y1=None):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == 'bg':  # background-input experiment (dead end), kept for reference
+        sys.argv = ['bgstep.py'] + sys.argv[2:]
+        runpy.run_path('tools/bgstep.py', run_name='__main__')
+        return
     from uma_ai.capture import find_window, grab, client_rect, focus
     U = ctypes.windll.user32
     hwnd = find_window("umamusume")
