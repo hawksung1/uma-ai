@@ -1,6 +1,6 @@
 """Window capture without game-memory access.
-Primary: PrintWindow (captures the window itself even if other windows cover it).
-Fallback: mss screen grab of the client rect (needs the window to be on top)."""
+Default: mss screen grab of the client rect after bringing the window to front
+(PrintWindow returns an all-black frame for this DirectX client; kept as an option)."""
 from __future__ import annotations
 import ctypes
 import numpy as np
@@ -52,8 +52,22 @@ def grab_screen(hwnd) -> np.ndarray:
         return np.array(sct.grab({"left": x, "top": y, "width": w, "height": h}))[:, :, :3]
 
 
-def grab(hwnd, method: str = "printwindow") -> tuple[np.ndarray, tuple[int, int]]:
+def focus(hwnd, wait: float = 0.6):
+    import time, win32con, win32gui
+    win32gui.ShowWindow(hwnd, win32con.SW_SHOWNORMAL)
+    try:
+        win32gui.SetForegroundWindow(hwnd)
+    except Exception:
+        pass
+    time.sleep(wait)
+
+
+def grab(hwnd, method: str = "screen") -> tuple[np.ndarray, tuple[int, int]]:
     """Returns BGR image of the client area and its screen origin."""
-    img = grab_printwindow(hwnd) if method == "printwindow" else grab_screen(hwnd)
+    if method == "printwindow":
+        img = grab_printwindow(hwnd)
+    else:
+        focus(hwnd)
+        img = grab_screen(hwnd)
     x, y, _, _ = client_rect(hwnd)
     return img, (x, y)
