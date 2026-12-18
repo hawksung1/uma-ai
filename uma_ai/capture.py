@@ -3,6 +3,8 @@ Default: mss screen grab of the client rect after bringing the window to front
 (PrintWindow returns an all-black frame for this DirectX client; kept as an option)."""
 from __future__ import annotations
 import ctypes
+from typing import Iterable, Protocol
+
 import numpy as np
 
 try:
@@ -71,3 +73,52 @@ def grab(hwnd, method: str = "screen") -> tuple[np.ndarray, tuple[int, int]]:
         img = grab_screen(hwnd)
     x, y, _, _ = client_rect(hwnd)
     return img, (x, y)
+
+
+# ---------------------------------------------------------------- interface
+class Capture(Protocol):
+    """Source of BGR frames of the game window (raw, incl. WGC title bar)."""
+    def frame(self) -> np.ndarray | None: ...
+    def close(self) -> None: ...
+
+
+class FakeCapture:
+    """Replays a fixed list of frames (last one repeats). For tests."""
+    def __init__(self, frames: Iterable[np.ndarray]):
+        self._frames = list(frames)
+        self._i = 0
+
+    def frame(self):
+        if not self._frames:
+            return None
+        f = self._frames[min(self._i, len(self._frames) - 1)]
+        self._i += 1
+        return f
+
+    def close(self):
+        pass
+
+
+class WgcCapture:
+    """Windows Graphics Capture (same logic as tools/wgc_grab.py): background-safe,
+    no focus needed. Keeps the latest frame from a free-threaded capture."""
+    def __init__(self, window_name: str = "umamusume"):
+        from windows_capture import WindowsCapture  # Windows only
+        self._latest = None
+        cap = WindowsCapture(cursor_capture=False, draw_border=False, window_name=window_name)
+
+        @cap.event
+        def on_frame_arrived(frame, ctl):
+            self._latest = np.ascontiguousarray(frame.convert_to_bgr().frame_buffer)
+
+        @cap.event
+        def on_closed():
+            pass
+
+        self._ctl = cap.start_free_threaded()
+
+    def frame(self):
+        return self._latest
+
+    def close(self):
+        self._ctl.stop()
