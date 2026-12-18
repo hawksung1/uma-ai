@@ -9,9 +9,14 @@ from uma_ai.capture import find_window, grab
 ap = argparse.ArgumentParser()
 ap.add_argument("--title", default="Umamusume")
 ap.add_argument("--out", default="shots")
+ap.add_argument("--list", action="store_true", help="print visible window titles and exit")
 ap.add_argument("--count", type=int, default=10)
 ap.add_argument("--interval", type=float, default=3.0)
 a = ap.parse_args()
+if a.list:
+    import win32gui
+    win32gui.EnumWindows(lambda h, _: print(win32gui.GetWindowText(h)) if win32gui.IsWindowVisible(h) and win32gui.GetWindowText(h) else None, None)
+    raise SystemExit
 hwnd = find_window(a.title)
 if not hwnd:
     raise SystemExit(f"window containing '{a.title}' not found")

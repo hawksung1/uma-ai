@@ -7,7 +7,10 @@ Lightweight screen-based auto trainer for Umamusume: Pretty Derby (PC).
 - **Status: scaffold.** Policy is tested; screen layout is NOT calibrated yet, so `--live` refuses to click.
 - Warning: automation may violate the game's terms of service and can get an account suspended. Use at your own risk.
 
+Target client: Korean service (Kakao Games) PC client. UI text is Korean, so OCR needs a Korean-capable model.
+
 ## Quick start (Windows)
+First find the window title:  `python tools/grab.py --list`
 ```
 pip install -r requirements.txt
 python tools/grab.py --title "Umamusume" --out shots --count 10 --interval 3   # save calibration screenshots
