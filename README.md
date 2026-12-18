@@ -15,7 +15,8 @@ First find the window title:  `python tools/grab.py --list`
 pip install -r requirements.txt
 python tools/grab.py --title "Umamusume" --out shots --count 10 --interval 3   # save calibration screenshots
 python -m pytest -q
-python -m uma_ai.main            # dry-run
+python -m uma_ai.main            # dry-run (capture + classify + dispatch, prints clicks)
+python -m uma_ai.main --live     # needs calibrated layout + elevated tools/bridge.py running
 ```
 
 ## Layout
@@ -27,3 +28,5 @@ python -m uma_ai.main            # dry-run
 
 ## Next
 1. Calibrate regions from real screenshots. 2. Add `vision.py` (OCR + template matching). 3. Wire the loop with safety stops.
+
+See docs/architecture.md (loop design) and docs/background-options.md (running without taking over your PC).
