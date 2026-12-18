@@ -1,11 +1,70 @@
 {
-  "_doc": "Event table. 'by_title' maps an event title to the 0-based option index to pick. 'generic' are keyword weights (positive good, negative bad) applied to option text for the fallback.",
-  "by_title": {},
-  "generic": {
-    "energy": 6, "체력": 6, "스피드": 4, "스태미나": 4, "파워": 4, "근성": 3, "지능": 3,
-    "speed": 4, "stamina": 4, "power": 4, "guts": 3, "wit": 3, "skill": 4, "스킬": 4, "mood": 3, "기분": 3,
-    "bond": 2, "유대": 2,
-    "-energy": -8, "체력 감소": -8, "컨디션 나쁨": -10, "bad condition": -10, "mood down": -6, "기분 저하": -6,
-    "gamble": -9, "도박": -9, "random": -5, "랜덤": -5, "??": -5, "penalty": -8, "감소": -6
+ "_doc": "Event table. 'by_title' maps an event title to the 0-based option index to pick. 'generic' are keyword weights (positive good, negative bad) applied to option text for the fallback.",
+ "by_title": {},
+ "generic": {
+  "energy": 6,
+  "체력": 6,
+  "스피드": 4,
+  "스태미나": 4,
+  "파워": 4,
+  "근성": 3,
+  "지능": 3,
+  "speed": 4,
+  "stamina": 4,
+  "power": 4,
+  "guts": 3,
+  "wit": 3,
+  "skill": 4,
+  "스킬": 4,
+  "mood": 3,
+  "기분": 3,
+  "bond": 2,
+  "유대": 2,
+  "-energy": -8,
+  "체력 감소": -8,
+  "컨디션 나쁨": -10,
+  "bad condition": -10,
+  "mood down": -6,
+  "기분 저하": -6,
+  "gamble": -9,
+  "도박": -9,
+  "random": -5,
+  "랜덤": -5,
+  "??": -5,
+  "penalty": -8,
+  "감소": -6
+ },
+ "by_title_en": {
+  "New Year (Classic)": {
+   "best": "top/middle by need",
+   "note": "top +10 one stat, middle +20 energy, bottom +20 SP; take energy unless it overflows, then SP",
+   "src": "https://uma.guide/guides/career-mechanics"
+  },
+  "New Year (Senior)": {
+   "best": "top",
+   "note": "top +30 energy, middle +5 all stats, bottom +35 SP; SP if energy is already enough",
+   "src": "https://uma.guide/guides/career-mechanics"
+  },
+  "Raffle Time (Senior, once)": {
+   "best": "n/a",
+   "note": "random: 10% mood down, 45% +20 energy, 30% +20 energy/+5 all/mood up, 10%+5% top prizes +30 energy/+10 all",
+   "src": "https://uma.guide/guides/career-mechanics"
+  },
+  "Acupuncturist": {
+   "best": "last (Quit, +10 energy) or Health Chakra when energy low",
+   "note": "Health ~70% success: +12 max energy,+40 energy,cures conditions; Charm ~90%: +20 energy, mood up; Strength ~30% and Winning ~45-50% are gambles. Odds differ slightly between sources (prydwen says option 4 ~85%).",
+   "src": "https://uma.guide/guides/career-mechanics ; https://www.prydwen.gg/umamusume/guides/ura-training-guide"
+  },
+  "Summer camp event (1st summer)": {
+   "best": "top (+10 power) unless guts needed",
+   "note": "2nd summer choice irrelevant (+5 to three random stats)",
+   "src": "https://www.prydwen.gg/umamusume/guides/ura-training-guide"
+  },
+  "Unique skill level events (Senior)": {
+   "best": "n/a",
+   "note": "met fan requirement -> +1 unique level; else +20/+25 SP",
+   "src": "https://uma.guide/guides/career-mechanics"
   }
+ },
+ "_status": "by_title (Korean OCR titles) is EMPTY: no KR-client event titles could be verified (gametora event helper is JS-only; no static KR source reached). by_title_en is reference only; policy ignores it. Generic keyword fallback remains active."
 }

@@ -40,3 +40,10 @@ Guts: sprint 210, mile 260, medium 320, long 380-440.
 URA(2022-06) / Aoharu / New Track / Grand Live / Grand Masters / Arc / U.A.F. / Taifu / Mecha /
 Twinkle Legend (2026-06-15) / Uninhabited Island 무인도 (2026-10-16, newest).
 Newer scenarios have higher stat caps (powercreep). Best-horse goal -> prefer the newest scenario.
+
+## Calendar (verified 2026-12-18)
+- 72 regular turns, 2 per month, Junior/Classic/Senior 24 each (Early Jan..Late Dec) + finale after Senior Late Dec (umamusu.wiki Game:Career_Mode; uma.guide beginners-ura). Prydwen says "70 turns" (approximation, conflicts).
+- Summer camp: Early Jul..Late Aug = 4 turns, Classic + Senior only (uma.guide, altema.jp). Derived turn numbers: 37-40 and 61-64 (UNVERIFIED as printed numbers; derived from month arithmetic; prefer on-screen date).
+- Finale prep rule uses turns 70-72. New Year events precede Early Jan; Senior Raffle before Late Jan; inspiration events after Late Mar (Classic/Senior).
+- Rest at >=20% fail (strict), tolerate <=25% only for double rainbow (policy decision; prydwen says "unless huge gain").
+- Uninhabited Island calendar assumed identical; scenario mechanics unverified (gametora/game8 pages not parsed).
