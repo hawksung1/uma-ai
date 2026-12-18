@@ -1,6 +1,8 @@
 """Rule-based decision policy. Pure functions, no I/O -> easy to test and tune."""
 from __future__ import annotations
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from .state import STATS, Action, GameState, TrainingOption
 
@@ -46,3 +48,68 @@ def decide(state: GameState, cfg: PolicyConfig | None = None) -> tuple[Action, T
             and option_score(best, cfg) < cfg.weak_score):
         return Action.OUTING, None
     return Action.TRAIN, best
+
+
+# ---------------------------------------------------------------- events
+EVENTS_PATH = Path(__file__).resolve().parent.parent / "docs" / "knowledge" / "events.json"
+
+
+def load_events(path: Path | str = EVENTS_PATH) -> dict:
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"by_title": {}, "generic": {}}
+
+
+def option_text_score(text: str, generic: dict[str, float]) -> float:
+    t = text.lower()
+    return sum(w for k, w in generic.items() if k.lower() in t)
+
+
+def choose_event(title: str, options: list[str], table: dict | None = None) -> int:
+    """0-based option index. Exact title match in the table wins; otherwise keyword
+    fallback: prefer energy/stat-ups, avoid gamble/penalty options. Ties -> first."""
+    if not options:
+        return 0
+    table = table if table is not None else load_events()
+    idx = table.get("by_title", {}).get(title)
+    if isinstance(idx, int) and 0 <= idx < len(options):
+        return idx
+    generic = table.get("generic", {})
+    scores = [option_text_score(o, generic) for o in options]
+    return max(range(len(options)), key=lambda i: (scores[i], -i))
+
+
+# ---------------------------------------------------------------- calendar rules
+# URA: 72 turns; junior 1-24, classic 25-48, senior 49-72. Summer camp = Jul-Aug (4 half-months).
+SUMMER_CAMPS = (range(37, 41), range(61, 65))
+FINALE_PREP = range(70, 73)        # last turns before the URA finale
+
+
+def in_summer_camp(turn: int) -> bool:
+    return any(turn in r for r in SUMMER_CAMPS)
+
+
+def turns_to_camp(turn: int) -> int | None:
+    starts = [r.start - turn for r in SUMMER_CAMPS if r.start > turn]
+    return min(starts) if starts else None
+
+
+def decide_planned(state: GameState, cfg: PolicyConfig | None = None) -> tuple[Action, TrainingOption | None]:
+    """decide() plus calendar rules: arrive at summer camp with full energy + Great mood
+    (camp rest/outing give +40 energy, so inside camp the normal policy is fine);
+    stay safe (no risky training) during finale prep."""
+    cfg = cfg or PolicyConfig()
+    if state.goal_race_today or state.bad_condition:
+        return decide(state, cfg)
+    if turns_to_camp(state.turn) == 1:      # last turn before camp
+        if state.energy < 100 and state.energy <= 70:
+            return Action.REST, None
+        if state.mood < 5 and state.energy < 100:
+            return Action.OUTING, None
+    if state.turn in FINALE_PREP:
+        if state.energy < 60:
+            return Action.REST, None
+        safe = PolicyConfig(**{**cfg.__dict__, "max_fail_rate": 0.05})
+        return decide(state, safe)
+    return decide(state, cfg)

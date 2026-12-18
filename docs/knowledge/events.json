@@ -1,0 +1,11 @@
+{
+  "_doc": "Event table. 'by_title' maps an event title to the 0-based option index to pick. 'generic' are keyword weights (positive good, negative bad) applied to option text for the fallback.",
+  "by_title": {},
+  "generic": {
+    "energy": 6, "체력": 6, "스피드": 4, "스태미나": 4, "파워": 4, "근성": 3, "지능": 3,
+    "speed": 4, "stamina": 4, "power": 4, "guts": 3, "wit": 3, "skill": 4, "스킬": 4, "mood": 3, "기분": 3,
+    "bond": 2, "유대": 2,
+    "-energy": -8, "체력 감소": -8, "컨디션 나쁨": -10, "bad condition": -10, "mood down": -6, "기분 저하": -6,
+    "gamble": -9, "도박": -9, "random": -5, "랜덤": -5, "??": -5, "penalty": -8, "감소": -6
+  }
+}
