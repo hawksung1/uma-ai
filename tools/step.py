@@ -1,8 +1,12 @@
-"""Run a few input actions against the game window, then save the resulting screen.
+﻿"""Run a few input actions against the game window, then save the resulting screen.
 Coordinates are client-area pixels (window is ~408x725).
   python tools/step.py "click 200 300" "wait 1.5" "drag 200 600 200 300" "key esc"
 Always ends with a screenshot at shots/cur.png."""
-import sys, time, ctypes, random
+import sys, time, ctypes, random, runpy
+if len(sys.argv) > 1 and sys.argv[1] == 'bg':
+    sys.argv = ['bgstep.py'] + sys.argv[2:]
+    runpy.run_path('tools/bgstep.py', run_name='__main__')
+    raise SystemExit(0)
 import cv2
 from uma_ai.capture import find_window, grab, client_rect, focus
 
@@ -33,3 +37,4 @@ for act in sys.argv[1:]:
 img, _ = grab(hwnd)
 cv2.imwrite("shots/cur.png", img)
 print("saved", img.shape)
+
