@@ -19,7 +19,7 @@ from .screens import Screen
 
 # screen -> {keyword: weight}. A screen needs >= MIN_SCORE to win.
 KEYWORDS: dict[Screen, dict[str, int]] = {
-    Screen.LOADING: {"다운로드": 3, "로딩": 3, "NOWLOADING": 3, "데이터": 1, "네트워크": 1},
+    Screen.LOADING: {"다운로드": 3, "로딩": 3, "NOWLOADING": 3, "데이터": 1, "네트워크": 3, "경우가": 1},
     Screen.RACE_ENTRY: {"레이스로": 3, "결과를본다": 3, "작전변경": 2, "출전우마무스메": 2,
                         "돌아간다": 1, "작전": 1, "기초능력": 1, "컨디션": 1, "해설": 1},
     Screen.HOME: {"TEAM-RANK": 3, "TEAMRANK": 3, "강화편성": 2, "스토리": 1, "뽑기": 1,
